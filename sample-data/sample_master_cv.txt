@@ -1,0 +1,37 @@
+ALEX EXAMPLE
+M.Sc. Biomedical Engineering student, Example University of Technology (10/2025 - expected 2027)
+Contact: Berlin, Germany | +49 000 0000000 | alex.example@example.com | linkedin.com/in/alex-example | github.com/alex-example
+
+EDUCATION
+- M.Sc. Biomedical Engineering, Example University of Technology, 10/2025 - present (expected 2027). Coursework: Deep Learning, Machine Learning for Medical Systems, Causal Data Science, Statistical Methods, Medical Device Design.
+- B.Sc. Biomedical Engineering, Example Institute of Technology, 09/2020 - 06/2024, GPA 8.0/10.
+
+EXPERIENCE
+[hospital] Biomedical Engineer, City General Hospital, Hamburg, Germany, 07/2024 - 09/2025
+- Managed installation, calibration and maintenance of CT, MRI and laboratory analysers in a tertiary-care hospital.
+- Diagnosed and resolved equipment faults together with vendor and senior engineers, improving device availability.
+- Trained clinical staff on correct device operation.
+[software] Software Developer (Working Student), Acme Software GmbH, Berlin, Germany, 01/2024 - 06/2024
+- Co-developed an asset-management web platform (Next.js, Node.js, PostgreSQL, Docker) in an agile team.
+[intern] Web Development Intern, Example Web Studio, Berlin, Germany, 08/2022 - 09/2022
+- Contributed to production Java / SQL web projects.
+
+PROJECTS
+[unet] Contour-Aware U-Net for Nuclei Segmentation, university project, 2026
+- Implemented a two-branch (mask + contour) U-Net in PyTorch with watershed post-processing on a public histology dataset.
+[healthcare_analytics] Healthcare Operations Analytics, personal project, 2026
+- Loaded synthetic patient data into PostgreSQL, wrote SQL (joins, aggregations) and built a Power BI dashboard of operational KPIs.
+[mdr_assessment] Technology Assessment under EU MDR 2017/745, Regulatory Affairs seminar, 2026
+- Evaluated a commercial medical device against the EU MDR and presented a recommendation to stakeholders.
+[iot_radiation] IoT Radiation Monitoring System, bachelor final project, 2024
+- Built a real-time sensor network with thresholding and automated Telegram alerts.
+
+SKILLS
+- Python: Python 3, PyTorch, scikit-learn, pandas, NumPy, OpenCV
+- Data and BI: SQL (PostgreSQL), Power BI, data cleaning and transformation
+- Software: Git and GitHub, Docker, JavaScript, TypeScript, React, Node.js, Next.js, Java
+- Regulatory: EU MDR 2017/745 (coursework)
+- Medical devices: CT, MRI, laboratory analysers (installation, calibration, maintenance, user training)
+
+LANGUAGES: English (fluent); German B1
+AVAILABILITY: Available immediately; up to 20 hours/week during the semester, full-time during semester breaks; open to relocate within Germany.

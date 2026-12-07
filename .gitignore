@@ -1,0 +1,10 @@
+# local previews
+out/
+# never commit real exports, keys or your own CV
+*.env
+.env*
+*_raw*.json
+my_*.txt
+*.local.json
+node_modules/
+.DS_Store

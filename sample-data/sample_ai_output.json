@@ -1,0 +1,47 @@
+{
+  "job": {
+    "refnr": "EXAMPLE-0001",
+    "title": "Working Student Data Analytics (m/f/d)",
+    "employer": "Example Medtech GmbH",
+    "location": "Berlin",
+    "job_url": "https://example.com/jobs/0001",
+    "apply_url": "https://example.com/jobs/0001/apply",
+    "role_type": "werkstudent",
+    "fit_score": 8,
+    "german_required": "B1",
+    "fit_reason": "Strong match on SQL, Python and Power BI; no prior experience with SAP data sources.",
+    "jd_keywords": ["SQL", "Python", "Power BI", "data cleaning", "dashboards", "medical devices", "PostgreSQL", "pandas"]
+  },
+  "ai": {
+    "headline": "Working Student – Data Analytics in Medical Technology",
+    "summary": "Biomedical engineering M.Sc. student combining hands-on medical device experience with Python and SQL analytics. Built a PostgreSQL and Power BI dashboard of healthcare operations KPIs from synthetic patient data. Experienced in agile software teams using Docker and Git.",
+    "skills": [
+      { "category": "Data and BI", "items": ["SQL (PostgreSQL)", "Power BI", "data cleaning and transformation"] },
+      { "category": "Python", "items": ["Python 3", "pandas", "NumPy", "scikit-learn", "PyTorch"] },
+      { "category": "Medical devices", "items": ["CT", "MRI", "laboratory analysers"] },
+      { "category": "Software", "items": ["Git and GitHub", "Docker", "JavaScript", "Node.js"] },
+      { "category": "Regulatory", "items": ["EU MDR 2017/745 (coursework)"] }
+    ],
+    "experience": [
+      { "id": "hospital", "bullets": ["Managed installation, calibration and maintenance of CT, MRI and laboratory analysers in a tertiary-care hospital.", "Diagnosed and resolved equipment faults with vendor and senior engineers, improving device availability.", "Trained clinical staff on correct device operation."] },
+      { "id": "software", "bullets": ["Co-developed an asset-management web platform with Next.js, Node.js and PostgreSQL in an agile team.", "Containerised services with Docker and collaborated through Git."] },
+      { "id": "intern", "bullets": ["Contributed to production Java and SQL web projects."] }
+    ],
+    "projects": [
+      { "id": "healthcare_analytics", "bullets": ["Loaded synthetic patient data into PostgreSQL and wrote SQL joins and aggregations for operational questions.", "Built an interactive Power BI dashboard of operational KPIs."] },
+      { "id": "unet", "bullets": ["Implemented a two-branch U-Net in PyTorch with watershed post-processing on a public histology dataset."] },
+      { "id": "mdr_assessment", "bullets": ["Evaluated a commercial medical device against EU MDR 2017/745 and presented a recommendation to stakeholders."] }
+    ],
+    "cover_letter": {
+      "subject": "Application: Working Student Data Analytics (m/f/d)",
+      "salutation": "Dear Hiring Team,",
+      "paragraphs": [
+        "Your opening for a Working Student in Data Analytics stands out to me because it sits where my two backgrounds meet: medical devices and data. Example Medtech GmbH describes a team that turns service and device data into dashboards for engineering and management, and that is the kind of work I want to do alongside my M.Sc. in Biomedical Engineering.",
+        "In a personal project I loaded synthetic patient records into PostgreSQL, wrote SQL joins and aggregations to answer operational questions, cleaned the data with pandas and built a Power BI dashboard of the resulting KPIs. This matches your request for SQL, Python and Power BI experience.",
+        "Before my master's I worked as a biomedical engineer in a hospital, installing, calibrating and maintaining CT, MRI and laboratory analysers. I know what device service data looks like from the inside, which should help me ask the right questions of it.",
+        "I am available immediately for up to 20 hours per week during the semester and full-time during semester breaks. I would welcome the chance to discuss how I can support your analytics team in an interview."
+      ],
+      "closing": "Kind regards"
+    }
+  }
+}
