@@ -27,9 +27,9 @@ Note two values:
 - the **sheet ID**, the long string in the URL between `/d/` and `/edit`
 - the **tab name**, for example `Sheet1`
 
-## 3. Gmail label
+## 3. Gmail labels
 
-Create the label `Job Tracker/Processed`. The inbox watcher searches with `-label:job-tracker-processed`, so the name matters. You need the label's API ID (for example `Label_5`), not its name. You can get it from the Gmail API's `users.labels.list`, or add a temporary Gmail node in n8n with *Label → Get Many* and read the `id`.
+Create the labels `Job Tracker/Processed` and `Job Tracker/Ignored`. The inbox watcher searches with `-label:job-tracker-processed -label:job-tracker-ignored`, so the names matter. You need each label's API ID (for example `Label_5`), not its name. You can get it from the Gmail API's `users.labels.list`, or add a temporary Gmail node in n8n with *Label → Get Many* and read the `id`.
 
 ## 4. n8n Data Table
 
@@ -49,7 +49,8 @@ Import `workflows/01-daily-job-kit.json`, `02-mark-applied.json` and `03-inbox-w
 | `__SHEET_ID__` | Your sheet ID | All Google Sheets nodes, and the "Open tracker" link in `Email me the kit` |
 | `__SHEET_TAB__` | Your tab name | All Google Sheets nodes |
 | `__DATA_TABLE_ID__` | Your data table ID | Data table nodes in 01 and 02 |
-| `__GMAIL_LABEL_ID__` | The label ID from step 3 | `Label email as processed` in 03 |
+| `__GMAIL_LABEL_ID__` | The ID of `Job Tracker/Processed` | `Label email as processed` in 03 |
+| `__GMAIL_IGNORED_LABEL_ID__` | The ID of `Job Tracker/Ignored` | `Label email as ignored` in 03 |
 | `__N8N_URL__` | Your instance host, e.g. `yourname.app.n8n.cloud` | The "I applied" button in `Email me the kit` |
 | `__TOKEN__` | A long random string you generate | The "I applied" button in 01 **and** `Valid link?` in 02. They must match. |
 
@@ -70,9 +71,16 @@ If you're not targeting medtech, data or regulatory roles, also edit the target 
 
 ## 7. Job alerts (optional but recommended)
 
-On LinkedIn and Indeed, create job alerts for your search, delivered by email to the Gmail account n8n reads. Workflow 01 reads alerts from the last two days from LinkedIn and Indeed sender addresses. If no alerts arrive, it carries on with the Arbeitsagentur results.
+On LinkedIn, Indeed, XING and StepStone, create job alerts for your search, delivered by email to the Gmail account n8n reads. If your university uses JobTeaser and its alerts go to a university mailbox, set up a filter there that copies them to that Gmail account, and put the university address into the `Read job alert emails` search. Workflow 01 reads alerts from the last two days. If none arrive, it carries on with the API sources.
 
-## 8. Test, then activate
+## 8. Company watchlist (optional)
+
+Two lists, both in workflow 01:
+
+- **`Fetch company watchlist feeds`**: the `FEEDS` array at the top. Each entry is a company name, its hiring system (`personio`, `ashby`, `recruitee` or `smartrecruiters`) and its slug, the company part of its careers URL (`acme` in `acme.jobs.personio.de`). To check a slug, open `https://<slug>.jobs.personio.de/xml`, `https://api.ashbyhq.com/posting-api/job-board/<slug>`, `https://<slug>.recruitee.com/api/offers/` or `https://api.smartrecruiters.com/v1/companies/<slug>/postings` in a browser. You should see that company's jobs.
+- **`Combine all new jobs`**: the `WATCHLIST` string. Comma-separated, lowercase parts of employer names. A job whose employer contains one of them, from any source, goes first, passes at fit 6, and gets a ★ in the email subject.
+
+## 9. Test, then activate
 
 1. Lower `max_kits_per_day` to 1 and run workflow 01 manually. Check the email, both PDFs and the new tracker row.
 2. Click the "I applied" button in the email. The tracker row should switch to *Applied*.
@@ -80,7 +88,7 @@ On LinkedIn and Indeed, create job alerts for your search, delivered by email to
 
 ## Running costs
 
-- **OpenAI.** Each run makes about one scoring call per new job (up to 40, gpt-5-mini) plus two calls per kit (gpt-5 to write, gpt-5-mini to check). The watcher makes one cheap call per matching email. Check your usage page after the first week instead of trusting an estimate.
+- **OpenAI.** Each run makes about one scoring call per new job (up to 40, gpt-5-mini), one extraction call per alert email (up to 20, gpt-5-mini), plus two calls per kit (gpt-5 to write, gpt-5-mini to check). The watcher makes one cheap call per matching email. Check your usage page after the first week instead of trusting an estimate.
 - **PDF.co.** Two conversions per kit. The free tier is a one-time credit pot, not a monthly one.
 - **n8n.** Three active workflows. On n8n Cloud, the inbox watcher's 30-minute polling uses executions, so lower the frequency if you're on a small plan.
 
@@ -90,3 +98,4 @@ On LinkedIn and Indeed, create job alerts for your search, delivered by email to
 - **"Unable to sign without access token"**: the Google credential exists but was never authorised. Open it and sign in.
 - **Arbeitsagentur returns 403**: use the v6 search endpoint (`/pc/v6/jobs`) with the header `X-API-Key: jobboerse-jobsuche`. v4 search is blocked.
 - **No kits for days**: look at `Log skipped job` entries in the data table. Often the hard filters (German level, mandatory internship, field) are doing their job.
+- **Run stopped after 40 minutes**: n8n Cloud stops an execution at its timeout. Lower `max_kits_per_day`.

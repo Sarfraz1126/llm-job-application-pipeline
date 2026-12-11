@@ -23,12 +23,13 @@ PROJECTS
 - Loaded synthetic patient data into PostgreSQL, wrote SQL (joins, aggregations) and built a Power BI dashboard of operational KPIs.
 [mdr_assessment] Technology Assessment under EU MDR 2017/745, Regulatory Affairs seminar, 2026
 - Evaluated a commercial medical device against the EU MDR and presented a recommendation to stakeholders.
-[iot_radiation] IoT Radiation Monitoring System, bachelor final project, 2024
-- Built a real-time sensor network with thresholding and automated Telegram alerts.
+[llm_pipeline] LLM Job Application Pipeline, personal project, 2026
+- Built an n8n workflow that finds student job ads, scores fit with an LLM and writes a tailored CV and cover letter for review.
 
 SKILLS
 - Python: Python 3, PyTorch, scikit-learn, pandas, NumPy, OpenCV
 - Data and BI: SQL (PostgreSQL), Power BI, data cleaning and transformation
+- Automation: n8n, REST APIs, OpenAI API with structured outputs
 - Software: Git and GitHub, Docker, JavaScript, TypeScript, React, Node.js, Next.js, Java
 - Regulatory: EU MDR 2017/745 (coursework)
 - Medical devices: CT, MRI, laboratory analysers (installation, calibration, maintenance, user training)

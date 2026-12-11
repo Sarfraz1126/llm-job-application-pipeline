@@ -24,7 +24,7 @@
         "simple": false,
         "maxResults": 15,
         "filters": {
-          "q": "newer_than:3d -label:job-tracker-processed -from:me -from:jobalerts-noreply@linkedin.com -from:alert@indeed.com -from:noreply@indeed.com {Bewerbung Bewerbungseingang Eingangsbestätigung Absage leider Vorstellungsgespräch Kennenlernen application applying interview candidature \"next steps\"}",
+          "q": "newer_than:3d -label:job-tracker-processed -label:job-tracker-ignored -from:me -from:jobalerts-noreply@linkedin.com -from:alert@indeed.com -from:noreply@indeed.com -from:jobagent.stepstone.de -from:jobrapidoalert.com -from:jobs2web.com -from:mail.xing.com -from:jobteaser.net -from:jobteaser.com -subject:IPO -subject:allotment -category:promotions {Bewerbung Bewerbungseingang Eingangsbestätigung Absage leider Vorstellungsgespräch Kennenlernen application applying interview candidature \"next steps\"}",
           "readStatus": "both"
         },
         "options": {}
@@ -134,7 +134,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const mails = $('New job-related email').all();\nconst cls = $('Classify email').all();\nconst rows = $input.all().map(r => r.json).filter(r => r && r['Job ID']);\nconst STOP = ['gmbh', 'mbh', 'ag', 'se', 'kg', 'co', 'ohg', 'ev', 'inc', 'ltd', 'llc', 'group', 'gruppe', 'holding', 'deutschland', 'germany', 'und', 'the', 'fur', 'für', 'netzwerk'];\nconst tokens = s => new Set(String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g, ' ').split(' ').filter(w => w.length > 2 && !STOP.includes(w)));\nconst sim = (a, b) => { const A = tokens(a), B = tokens(b); if (!A.size || !B.size) return 0; let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / Math.min(A.size, B.size); };\nconst RANK = { 'Kit sent': 0, 'Applied': 1, 'Interview': 2, 'Rejected': 3, 'Offer': 4 };\nconst TARGET = { confirmation: 'Applied', interview: 'Interview', rejection: 'Rejected', offer: 'Offer' };\nconst now = $now.toFormat('yyyy-MM-dd HH:mm');\nconst today = $now.toFormat('yyyy-MM-dd');\nreturn mails.map((m, i) => {\n  const mail = m.json;\n  const c = (cls[i] && cls[i].json && cls[i].json.output) || {};\n  const base = { msg_id: mail.id, job_related: false };\n  if (!c.category || c.category === 'not_job') return { json: base, pairedItem: { item: i } };\n  let best = null, bestScore = 0;\n  for (const r of rows) {\n    const s = sim(c.company, r.Company) + 0.3 * sim(c.role, r.Role);\n    if (sim(c.company, r.Company) >= 0.6 && s > bestScore) { best = r; bestScore = s; }\n  }\n  const current = best ? String(best.Status || 'Kit sent') : '';\n  let status = current || 'Applied';\n  const target = TARGET[c.category];\n  if (target && (RANK[target] || 0) >= (RANK[current] || 0)) status = target;\n  if (c.category === 'confirmation' && current && RANK[current] > 1) status = current;\n  const subject = String(mail.subject || '').slice(0, 120);\n  return { json: Object.assign(base, {\n    job_related: true,\n    matched: !!best,\n    'Job ID': best ? best['Job ID'] : 'mail-' + mail.threadId,\n    'Date found': best ? best['Date found'] : today,\n    'Company': best ? best.Company : (c.company || 'Unknown'),\n    'Role': best ? best.Role : (c.role || ''),\n    'City': best ? best.City : '',\n    'Source': best ? best.Source : 'Email (not from a kit)',\n    'Fit score': best ? best['Fit score'] : '',\n    'Status': status,\n    'Applied on': best && best['Applied on'] ? best['Applied on'] : (status !== 'Kit sent' ? today : ''),\n    'Last update': now,\n    'Last email': today + ' · ' + c.category + ': ' + (c.summary || subject),\n    'Job link': best ? best['Job link'] : '',\n    'Apply link': best ? best['Apply link'] : '',\n    'Notes': best ? (best.Notes || '') : 'Check: matched from email only'\n  }), pairedItem: { item: i } };\n});"
+        "jsCode": "const mails = $('New job-related email').all();\nconst cls = $('Classify email').all();\nconst rows = $input.all().map(r => r.json).filter(r => r && r['Job ID']);\nconst STOP = ['gmbh', 'mbh', 'ag', 'se', 'kg', 'co', 'ohg', 'ev', 'inc', 'ltd', 'llc', 'group', 'gruppe', 'holding', 'deutschland', 'germany', 'und', 'the', 'fur', 'für', 'netzwerk'];\nconst tokens = s => new Set(String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g, ' ').split(' ').filter(w => w.length > 2 && !STOP.includes(w)));\nconst sim = (a, b) => { const A = tokens(a), B = tokens(b); if (!A.size || !B.size) return 0; let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / Math.min(A.size, B.size); };\nconst RANK = { 'Kit sent': 0, 'Applied': 1, 'Interview': 2, 'Rejected': 3, 'Offer': 4 };\nconst TARGET = { confirmation: 'Applied', interview: 'Interview', rejection: 'Rejected', offer: 'Offer' };\nconst now = $now.toFormat('yyyy-MM-dd HH:mm');\nconst today = $now.toFormat('yyyy-MM-dd');\nreturn mails.map((m, i) => {\n  const mail = m.json;\n  const c = (cls[i] && cls[i].json && cls[i].json.output) || {};\n  const base = { msg_id: mail.id, job_related: false };\n  if (!c.category || c.category === 'not_job') return { json: base, pairedItem: { item: i } };\n  let best = null, bestScore = 0;\n  for (const r of rows) {\n    const s = sim(c.company, r.Company) + 0.3 * sim(c.role, r.Role);\n    if (sim(c.company, r.Company) >= 0.6 && s > bestScore) { best = r; bestScore = s; }\n  }\n  // An email that matches no tracker row only becomes a new row when it is clearly about one of his applications\n  if (!best && (!TARGET[c.category] || !String(c.company || '').trim())) return { json: base, pairedItem: { item: i } };\n  const current = best ? String(best.Status || 'Kit sent') : '';\n  let status = current || 'Applied';\n  const target = TARGET[c.category];\n  if (target && (RANK[target] || 0) >= (RANK[current] || 0)) status = target;\n  if (c.category === 'confirmation' && current && RANK[current] > 1) status = current;\n  const subject = String(mail.subject || '').slice(0, 120);\n  return { json: Object.assign(base, {\n    job_related: true,\n    matched: !!best,\n    'Job ID': best ? best['Job ID'] : 'mail-' + mail.threadId,\n    'Date found': best ? best['Date found'] : today,\n    'Company': best ? best.Company : (c.company || 'Unknown'),\n    'Role': best ? best.Role : (c.role || ''),\n    'City': best ? best.City : '',\n    'Source': best ? best.Source : 'Email (not from a kit)',\n    'Fit score': best ? best['Fit score'] : '',\n    'Status': status,\n    'Applied on': best && best['Applied on'] ? best['Applied on'] : (status !== 'Kit sent' ? today : ''),\n    'Last update': now,\n    'Last email': today + ' · ' + c.category + ': ' + (c.summary || subject),\n    'Job link': best ? best['Job link'] : '',\n    'Apply link': best ? best['Apply link'] : '',\n    'Notes': best ? (best.Notes || '') : 'Check: matched from email only'\n  }), pairedItem: { item: i } };\n});"
       }
     },
     {
@@ -364,6 +364,25 @@
         ]
       },
       "onError": "continueRegularOutput"
+    },
+    {
+      "id": "757fb1f4-cd81-45c5-93a4-69fd6e68b981",
+      "name": "Label email as ignored",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1504,
+        192
+      ],
+      "parameters": {
+        "labelIds": [
+          "__GMAIL_IGNORED_LABEL_ID__"
+        ],
+        "messageId": "={{ $json.msg_id }}",
+        "operation": "addLabels",
+        "resource": "message"
+      },
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -444,7 +463,7 @@
         ],
         [
           {
-            "node": "Label email as processed",
+            "node": "Label email as ignored",
             "type": "main",
             "index": 0
           }
