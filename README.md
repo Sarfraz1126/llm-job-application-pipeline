@@ -79,13 +79,17 @@ flowchart TD
 
 **ATS-friendly layout.** One text column, real text (no text inside images), standard section headings, and the ad's own terms used only where the CV supports them. Fonts are Arial or Liberation Sans, which PDF converters embed as TrueType. A web font loaded through `@import` came out as Type 3 glyphs that some parsers read as gibberish, and letter-spaced headings were read as single letters, so both were removed after testing with `pdftotext` and `pdffonts`. Page 2 has proper top and bottom margins through a repeating table header and footer, a common print-CSS trick for HTML-to-PDF.
 
+**Failures must not look like answers.** In December 2026 OpenAI retired the models the pipeline was built on, and every AI call started returning *model not found*. Two failures stayed silent: the email classifier's error was read as "not about a job", so a real rejection was labelled ignored, and the daily run logged every job it couldn't score as seen. Now a failed classification leaves the email untouched, a job whose scoring failed is logged under a separate id so the next run scores it again, and the inbox watcher has a manual *Re-check recent emails* path for catching up after an outage. The model names live in the four model nodes, so swapping them is a one-line change each.
+
+**Alert emails that aren't alerts.** LinkedIn's "apply now to your saved jobs" reminders and "your application was sent" notices come from the same sender as its job alerts. Read as alerts, they fed back months-old postings and jobs already applied to, so the alert search now excludes them.
+
 **Tracker statuses only move forward.** Kit sent < Applied < Interview < Rejected < Offer. A late "we received your application" email can't overwrite "Interview".
 
-**Rate limits and cost.** All LLM nodes run in batches of one with a delay. The cheap model (gpt-5-mini) does scoring, extraction and fact-checking, and gpt-5 only writes the kits, with a daily cap (`max_kits_per_day`, currently 10). The company feeds and the Arbeitnow API cost nothing per call.
+**Rate limits and cost.** All LLM nodes run in batches of one with a delay. The cheap model (gpt-5.4-mini) does scoring, extraction and fact-checking, and gpt-5.4 only writes the kits, with a daily cap (`max_kits_per_day`, currently 10). The company feeds and the Arbeitnow API cost nothing per call.
 
 ## Stack
 
-n8n (cloud or self-hosted) · OpenAI (gpt-5, gpt-5-mini) via n8n LangChain nodes with structured output parsers · PDF.co (HTML to PDF) · Gmail · Google Sheets · n8n Data Tables · Bundesagentur für Arbeit Jobsuche API
+n8n (cloud or self-hosted) · OpenAI (gpt-5.4, gpt-5.4-mini) via n8n LangChain nodes with structured output parsers · PDF.co (HTML to PDF) · Gmail · Google Sheets · n8n Data Tables · Bundesagentur für Arbeit Jobsuche API
 
 ## Setup
 

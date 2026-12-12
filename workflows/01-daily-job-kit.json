@@ -213,7 +213,8 @@
               "keyValue": "={{ $json.refnr }}"
             }
           ]
-        }
+        },
+        "matchType": "anyCondition"
       },
       "id": "b84795cf-722d-4832-8e60-0d387e686233",
       "name": "Skip jobs already seen",
@@ -365,7 +366,7 @@
         "model": {
           "__rl": true,
           "mode": "id",
-          "value": "gpt-5-mini"
+          "value": "gpt-5.4-mini"
         },
         "builtInTools": {},
         "options": {
@@ -375,7 +376,7 @@
         }
       },
       "id": "7195ab24-a9d6-4f26-b399-3633e5d8eaa3",
-      "name": "Scoring model (gpt-5-mini)",
+      "name": "Scoring model (gpt-5.4-mini)",
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.3,
       "position": [
@@ -658,7 +659,7 @@
         "model": {
           "__rl": true,
           "mode": "id",
-          "value": "gpt-5"
+          "value": "gpt-5.4"
         },
         "builtInTools": {},
         "options": {
@@ -668,7 +669,7 @@
         }
       },
       "id": "4aceb972-675b-4e44-b889-675d9ba9db45",
-      "name": "Writing model (gpt-5)",
+      "name": "Writing model (gpt-5.4)",
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.3,
       "position": [
@@ -931,7 +932,7 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "refnr": "={{ $json.refnr }}",
+            "refnr": "={{ String($json.fit_reason || '').includes('AI scoring failed') ? 'failed:' + $json.refnr : $json.refnr }}",
             "title": "={{ $json.title }}",
             "employer": "={{ $json.employer }}",
             "location": "={{ $json.location }}",
@@ -941,7 +942,7 @@
             "fit_score": "={{ $json.fit_score }}",
             "german_required": "={{ $json.german_required }}",
             "fit_reason": "={{ $json.fit_reason }}",
-            "status": "skipped",
+            "status": "={{ String($json.fit_reason || '').includes('AI scoring failed') ? 'failed' : 'skipped' }}",
             "found_on": "={{ $now.toISO() }}"
           },
           "schema": [
@@ -1194,7 +1195,7 @@
         "model": {
           "__rl": true,
           "mode": "id",
-          "value": "gpt-5-mini"
+          "value": "gpt-5.4-mini"
         },
         "builtInTools": {},
         "options": {
@@ -1204,7 +1205,7 @@
         }
       },
       "id": "4b52f47f-4385-4239-a230-25fdf0cb86ca",
-      "name": "Fact-check model (gpt-5-mini)",
+      "name": "Fact-check model (gpt-5.4-mini)",
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.3,
       "position": [
@@ -1378,7 +1379,7 @@
       ],
       "parameters": {
         "filters": {
-          "q": "newer_than:2d {from:jobalerts-noreply@linkedin.com from:jobs-listings@linkedin.com from:jobs-noreply@linkedin.com from:alert@indeed.com from:noreply@indeed.com from:donotreply@match.indeed.com from:jobteaser.net from:jobteaser.com (from:you@university.example jobteaser) subject:(\"Ihren Kriterien entsprechen\") subject:(\"match your criteria\") (from:jobs@mail.xing.com subject:\"search alert\") (from:info@jobagent.stepstone.de subject:\"candidates like you\")}",
+          "q": "newer_than:2d {from:jobalerts-noreply@linkedin.com from:jobs-listings@linkedin.com from:jobs-noreply@linkedin.com from:alert@indeed.com from:noreply@indeed.com from:donotreply@match.indeed.com from:jobteaser.net from:jobteaser.com (from:you@university.example jobteaser) subject:(\"Ihren Kriterien entsprechen\") subject:(\"match your criteria\") (from:jobs@mail.xing.com subject:\"search alert\") (from:info@jobagent.stepstone.de subject:\"candidates like you\")} -subject:\"apply now to\" -subject:\"saved jobs\" -subject:\"application was sent\" -subject:\"application was viewed\"",
           "readStatus": "both"
         },
         "limit": 20,
@@ -1455,7 +1456,7 @@
     },
     {
       "id": "a204e563-b967-4803-8b3d-ad2d7fef4541",
-      "name": "Alert model (gpt-5-mini)",
+      "name": "Alert model (gpt-5.4-mini)",
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.3,
       "position": [
@@ -1467,7 +1468,7 @@
         "model": {
           "__rl": true,
           "mode": "id",
-          "value": "gpt-5-mini"
+          "value": "gpt-5.4-mini"
         },
         "options": {
           "maxRetries": 1,
@@ -1909,17 +1910,6 @@
         ]
       ]
     },
-    "Scoring model (gpt-5-mini)": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Score fit with AI",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Fit score schema": {
       "ai_outputParser": [
         [
@@ -1977,17 +1967,6 @@
           {
             "node": "Write tailored CV & cover letter",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Writing model (gpt-5)": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Write tailored CV & cover letter",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -2053,17 +2032,6 @@
           {
             "node": "Build ATS CV & letter files",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Fact-check model (gpt-5-mini)": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Fact-check against master CV",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -2170,17 +2138,6 @@
           {
             "node": "Combine all new jobs",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Alert model (gpt-5-mini)": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Extract jobs from alerts",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -2324,6 +2281,50 @@
           }
         ]
       ]
+    },
+    "Alert model (gpt-5.4-mini)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract jobs from alerts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scoring model (gpt-5.4-mini)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Score fit with AI",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fact-check model (gpt-5.4-mini)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Fact-check against master CV",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Writing model (gpt-5.4)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write tailored CV & cover letter",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
@@ -2339,7 +2340,7 @@
       "name": "Score with AI",
       "nodeNames": [
         "Score fit with AI",
-        "Scoring model (gpt-5-mini)",
+        "Scoring model (gpt-5.4-mini)",
         "Fit score schema",
         "Merge score with job"
       ],
@@ -2352,10 +2353,10 @@
         "Best matches first",
         "Pick top matches",
         "Write tailored CV & cover letter",
-        "Writing model (gpt-5)",
+        "Writing model (gpt-5.4)",
         "Application kit schema",
         "Fact-check against master CV",
-        "Fact-check model (gpt-5-mini)",
+        "Fact-check model (gpt-5.4-mini)",
         "Fact-check schema",
         "Attach fact check",
         "Build ATS CV & letter files"
@@ -2382,7 +2383,7 @@
         "Read job alert emails",
         "Any alert emails?",
         "Extract jobs from alerts",
-        "Alert model (gpt-5-mini)",
+        "Alert model (gpt-5.4-mini)",
         "Alert jobs schema",
         "Combine all new jobs"
       ],

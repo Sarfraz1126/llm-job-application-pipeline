@@ -88,7 +88,7 @@ Two lists, both in workflow 01:
 
 ## Running costs
 
-- **OpenAI.** Each run makes about one scoring call per new job (up to 40, gpt-5-mini), one extraction call per alert email (up to 20, gpt-5-mini), plus two calls per kit (gpt-5 to write, gpt-5-mini to check). The watcher makes one cheap call per matching email. Check your usage page after the first week instead of trusting an estimate.
+- **OpenAI.** Each run makes about one scoring call per new job (up to 40, gpt-5.4-mini), one extraction call per alert email (up to 20, gpt-5.4-mini), plus two calls per kit (gpt-5.4 to write, gpt-5.4-mini to check). The watcher makes one cheap call per matching email. Check your usage page after the first week instead of trusting an estimate.
 - **PDF.co.** Two conversions per kit. The free tier is a one-time credit pot, not a monthly one.
 - **n8n.** Three active workflows. On n8n Cloud, the inbox watcher's 30-minute polling uses executions, so lower the frequency if you're on a small plan.
 
@@ -98,4 +98,5 @@ Two lists, both in workflow 01:
 - **"Unable to sign without access token"**: the Google credential exists but was never authorised. Open it and sign in.
 - **Arbeitsagentur returns 403**: use the v6 search endpoint (`/pc/v6/jobs`) with the header `X-API-Key: jobboerse-jobsuche`. v4 search is blocked.
 - **No kits for days**: look at `Log skipped job` entries in the data table. Often the hard filters (German level, mandatory internship, field) are doing their job.
+- **Every AI step fails with "resource not found" or "model_not_found"**: OpenAI has retired the model. Pick a current one from your OpenAI account's model list and set it in the five model nodes (four in 01, one in 03). Then run *Re-check recent emails* in 03 to catch up on missed replies.
 - **Run stopped after 40 minutes**: n8n Cloud stops an execution at its timeout. Lower `max_kits_per_day`.
